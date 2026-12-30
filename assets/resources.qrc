@@ -1,5 +1,7 @@
 <RCC>
   <qresource prefix="/assets">
-    <file>panel-reference.png</file>
+    <file>cpu-board-3d.png</file>
+    <file>camera-board.png</file>
+    <file>cnc-board-logo.png</file>
   </qresource>
 </RCC>

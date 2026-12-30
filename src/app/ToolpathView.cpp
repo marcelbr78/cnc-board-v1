@@ -3,7 +3,7 @@
 #include <QtMath>
 
 namespace cncboard {
-ToolpathView::ToolpathView(QWidget* parent):QWidget(parent),m_reference(":/assets/panel-reference.png"){setMinimumSize(520,470);setAutoFillBackground(false);}
+ToolpathView::ToolpathView(QWidget* parent):QWidget(parent),m_reference(":/assets/cpu-board-3d.png"){setMinimumSize(520,470);setAutoFillBackground(false);}
 void ToolpathView::setToolpath(const Toolpath& path){m_path=path;update();}
 void ToolpathView::setMode(const QString& mode){m_mode=mode;update();}
 
@@ -11,7 +11,7 @@ void ToolpathView::paintEvent(QPaintEvent*){
     QPainter p(this);p.setRenderHint(QPainter::Antialiasing);p.fillRect(rect(),QColor("#080d10"));
     const QRectF area=rect().adjusted(14,14,-14,-14);p.setPen(QPen(QColor("#152126"),1));
     if(m_mode=="3D" && !m_reference.isNull()){
-        const QRect crop(495,145,655,450);p.drawPixmap(area.toRect(),m_reference,crop);return;
+        p.drawPixmap(area.toRect(),m_reference,m_reference.rect());return;
     }
     for(int x=0;x<12;++x)p.drawLine(area.left()+x*area.width()/12,area.top(),area.left()+x*area.width()/12,area.bottom());
     for(int y=0;y<9;++y)p.drawLine(area.left(),area.top()+y*area.height()/9,area.right(),area.top()+y*area.height()/9);

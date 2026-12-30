@@ -1,4 +1,4 @@
 /build/
 /.cache/
 *.user
-!assets/panel-reference.png
+!assets/*.png
