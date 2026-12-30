@@ -26,6 +26,7 @@ add_executable(cnc-board
     src/app/MainWindow.h
     src/app/ToolpathView.cpp
     src/app/ToolpathView.h
+    assets/resources.qrc
 )
 target_include_directories(cnc-board PRIVATE src)
 target_link_libraries(cnc-board PRIVATE cncboard_core Qt5::Core Qt5::Gui Qt5::Widgets)
