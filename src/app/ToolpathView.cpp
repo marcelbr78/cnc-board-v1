@@ -15,12 +15,16 @@ void ToolpathView::stopSimulation(){m_timer.stop();update();}
 static QPointF mapTop(const QRectF& area,const QVector<MachinePoint>& pts,int index){
     if(pts.isEmpty())return area.center();double minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;for(const auto&v:pts){minx=qMin(minx,v.x);maxx=qMax(maxx,v.x);miny=qMin(miny,v.y);maxy=qMax(maxy,v.y);}if(index<0)index=0;index=qMin(index,pts.size()-1);const auto&v=pts[index];const double scale=qMin((area.width()-50)/(maxx-minx+1e-6),(area.height()-60)/(maxy-miny+1e-6));return {area.left()+25+(v.x-minx)*scale,area.bottom()-30-(v.y-miny)*scale};
 }
+static QPointF mapReferenceCpu(const QRectF& area,const QVector<MachinePoint>& pts,int index){
+    if(pts.isEmpty())return area.center();double minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;for(const auto&v:pts){minx=qMin(minx,v.x);maxx=qMax(maxx,v.x);miny=qMin(miny,v.y);maxy=qMax(maxy,v.y);}index=qBound(0,index,pts.size()-1);const auto&v=pts[index];double u=(v.x-minx)/(maxx-minx+1e-9),w=(v.y-miny)/(maxy-miny+1e-9);
+    const QPointF p00(283,284),p10(526,194),p11(341,77),p01(114,161);QPointF q=p00*(1-u)*(1-w)+p10*u*(1-w)+p11*u*w+p01*(1-u)*w;return area.topLeft()+QPointF(q.x()*area.width()/655.0,q.y()*area.height()/450.0);
+}
 
 void ToolpathView::paintEvent(QPaintEvent*){
     QPainter p(this);p.setRenderHint(QPainter::Antialiasing);p.fillRect(rect(),QColor("#080d10"));const QRectF area=rect().adjusted(14,14,-14,-14);
     if(m_mode=="3D" && !m_reference.isNull()){
         p.drawPixmap(area.toRect(),m_reference,m_reference.rect());
-        if(m_path.points.size()>1){p.setPen(QPen(QColor(0,255,55,210),2));for(int i=1;i<m_path.points.size();++i){const QPointF a=mapTop(area,m_path.points,i-1),b=mapTop(area,m_path.points,i);p.drawLine(a,b);}if(m_currentPoint>=0){const QPointF tool=mapTop(area,m_path.points,m_currentPoint);p.setBrush(QColor("#ff3948"));p.setPen(QPen(Qt::white,2));p.drawEllipse(tool,8,8);p.drawLine(tool+QPointF(-13,0),tool+QPointF(13,0));p.drawLine(tool+QPointF(0,-13),tool+QPointF(0,13));}}
+        if(m_path.points.size()>1){p.setPen(QPen(QColor(0,255,55,210),2));for(int i=1;i<m_path.points.size();++i){const QPointF a=mapReferenceCpu(area,m_path.points,i-1),b=mapReferenceCpu(area,m_path.points,i);p.drawLine(a,b);}if(m_currentPoint>=0){const QPointF tool=mapReferenceCpu(area,m_path.points,m_currentPoint);p.setBrush(QColor("#ff3948"));p.setPen(QPen(Qt::white,2));p.drawEllipse(tool,8,8);p.drawLine(tool+QPointF(-13,0),tool+QPointF(13,0));p.drawLine(tool+QPointF(0,-13),tool+QPointF(0,13));}}
         return;
     }
     p.setPen(QPen(QColor("#152126"),1));for(int x=0;x<12;++x)p.drawLine(area.left()+x*area.width()/12,area.top(),area.left()+x*area.width()/12,area.bottom());for(int y=0;y<9;++y)p.drawLine(area.left(),area.top()+y*area.height()/9,area.right(),area.top()+y*area.height()/9);
