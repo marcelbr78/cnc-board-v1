@@ -1,5 +1,6 @@
 #pragma once
 #include <QWidget>
+#include <QPixmap>
 #include "core/ToolpathGenerator.h"
 
 namespace cncboard {
@@ -13,5 +14,6 @@ protected:
 private:
     Toolpath m_path;
     QString m_mode="3D";
+    QPixmap m_reference;
 };
 }
