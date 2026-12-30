@@ -1,0 +1,3 @@
+#include "MainWindow.h"
+#include <QApplication>
+int main(int argc,char**argv){QApplication app(argc,argv);app.setApplicationName("CNC Board");app.setStyleSheet("QWidget{background:#20272c;color:#e7edf0;font-size:13px} QGroupBox{border:1px solid #3b4a50;border-radius:5px;margin-top:10px;padding:10px} QGroupBox::title{color:#43d17a;subcontrol-origin:margin;left:10px;padding:0 4px} QPushButton{background:#2d3b40;border:1px solid #53676d;border-radius:4px;padding:9px 14px} QPushButton:hover{background:#385047} QPushButton:disabled{color:#78858a} QDoubleSpinBox,QComboBox{background:#151b20;border:1px solid #53676d;padding:6px} #logo{color:#43d17a;font-size:20px;font-weight:bold;letter-spacing:2px}");cncboard::MainWindow w;w.show();return app.exec();}
