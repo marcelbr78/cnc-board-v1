@@ -12,6 +12,7 @@
 #include <QMessageBox>
 #include <QProgressBar>
 #include <QPushButton>
+#include <QPixmap>
 #include <QVBoxLayout>
 
 namespace cncboard {
