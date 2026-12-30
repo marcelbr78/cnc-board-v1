@@ -8,7 +8,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt5 5.15 REQUIRED COMPONENTS Core Gui Widgets SerialPort Test)
+find_package(Qt5 5.15 REQUIRED COMPONENTS Core Gui Widgets Test)
 
 add_library(cncboard_core
     src/core/GeometryEngine.cpp
@@ -28,7 +28,7 @@ add_executable(cnc-board
     src/app/ToolpathView.h
 )
 target_include_directories(cnc-board PRIVATE src)
-target_link_libraries(cnc-board PRIVATE cncboard_core Qt5::Core Qt5::Gui Qt5::Widgets Qt5::SerialPort)
+target_link_libraries(cnc-board PRIVATE cncboard_core Qt5::Core Qt5::Gui Qt5::Widgets)
 
 enable_testing()
 add_executable(cncboard_tests tests/test_core.cpp)
